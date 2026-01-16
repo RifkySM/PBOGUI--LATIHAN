@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.pbogui.HelloController"
+            stylesheets="@styles.css" styleClass="root">
+
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header">
+            <Label text="Sistem Informasi Mahasiswa" styleClass="title"/>
+            <Label text="Teknik Informatika" styleClass="subtitle"/>
+        </VBox>
+    </top>
+
+    <!-- Input Form -->
+    <left>
+        <VBox spacing="15" styleClass="form-container">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Input Data Mahasiswa" styleClass="form-title"/>
+
+            <VBox spacing="5">
+                <Label text="NIM:" styleClass="label-field"/>
+                <TextField fx:id="nimField" promptText="Masukkan NIM" styleClass="text-field"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Nama:" styleClass="label-field"/>
+                <TextField fx:id="namaField" promptText="Masukkan Nama" styleClass="text-field"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Angkatan:" styleClass="label-field"/>
+                <TextField fx:id="angkatanField" promptText="Masukkan Angkatan" styleClass="text-field"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="IPK:" styleClass="label-field"/>
+                <TextField fx:id="ipkField" promptText="Masukkan IPK" styleClass="text-field"/>
+            </VBox>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Tambah" onAction="#handleAdd" styleClass="btn-add"/>
+                <Button text="Hapus" onAction="#handleDelete" styleClass="btn-delete"/>
+                <Button text="Clear" onAction="#handleClear" styleClass="btn-clear"/>
+            </HBox>
+
+            <Label fx:id="statusLabel" styleClass="status-label"/>
+        </VBox>
+    </left>
+
+    <!-- Table View -->
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Daftar Mahasiswa" styleClass="table-title"/>
+
+            <TableView fx:id="studentTable" styleClass="table-view">
+                <columns>
+                    <TableColumn text="NIM" fx:id="nimColumn" prefWidth="120"/>
+                    <TableColumn text="Nama" fx:id="namaColumn" prefWidth="200"/>
+                    <TableColumn text="Angkatan" fx:id="angkatanColumn" prefWidth="100"/>
+                    <TableColumn text="IPK" fx:id="ipkColumn" prefWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>
